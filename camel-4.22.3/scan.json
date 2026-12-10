@@ -1,0 +1,9 @@
+{
+  "ref": "camel-4.22.3",
+  "camelVersion": "4.22.3",
+  "scannedAt": "2026-12-10T22:29:02Z",
+  "camelCommit": "44021105e658f4127519d349d8ddd943cf3a0034",
+  "grypeVersion": "0.110.0",
+  "findings": 325,
+  "runUrl": "https://github.com/talismanplatform/camel-scan-data/actions/runs/48661878469"
+}
