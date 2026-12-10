@@ -1,0 +1,362 @@
+name: Scan Apache Camel
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scan.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+env:
+  # The scanned refs: a release tag and its maintenance branch, whose findings tell
+  # which ones are already fixed upstream.
+  CAMEL_TAG: 'camel-4.22.3'
+  CAMEL_BRANCH: 'camel-4.22.x'
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      refs: ${{ steps.read.outputs.refs }}
+    steps:
+      - name: Write versions.json
+        # A tag names its release, so its Camel version is known here; a branch only
+        # reveals its project.version once checked out, so the scan job resolves it
+        # and the publish job writes it back.
+        run: |
+          mkdir -p out
+          jq -n --arg tag "$CAMEL_TAG" --arg branch "$CAMEL_BRANCH" '{
+              tags: [{ref: $tag, camelVersion: ($tag | sub("^camel-"; ""))}],
+              branches: [{ref: $branch}]
+            }' > out/versions.json
+          cat out/versions.json
+
+      - id: read
+        name: Read versions.json
+        run: |
+          refs=$(jq -c '[(.tags // []) + (.branches // []) | .[].ref] | unique' out/versions.json)
+          echo "refs=$refs" >> "$GITHUB_OUTPUT"
+          echo "Scanning: $refs"
+
+      - name: Upload versions.json
+        uses: actions/upload-artifact@v7
+        with:
+          name: versions
+          path: out/versions.json
+          retention-days: 1
+          if-no-files-found: error
+
+  scan:
+    needs: versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        ref: ${{ fromJson(needs.versions.outputs.refs) }}
+    env:
+      OUT: ${{ github.workspace }}/out/${{ matrix.ref }}
+    steps:
+      - name: Clone apache/camel@${{ matrix.ref }}
+        run: |
+          git clone --depth=1 --single-branch \
+            --branch '${{ matrix.ref }}' \
+            https://github.com/apache/camel.git camel
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Resolve the Camel version of ${{ matrix.ref }}
+        working-directory: camel
+        run: |
+          version=$(mvn -q -N --batch-mode \
+            org.apache.maven.plugins:maven-help-plugin:evaluate \
+            -Dexpression=project.version -DforceStdout)
+          test -n "$version"
+          echo "CAMEL_VERSION=$version" >> "$GITHUB_ENV"
+          echo "${{ matrix.ref }} builds Camel $version"
+
+      - name: Generate mvn-tree.json
+        working-directory: camel
+        run: |
+          mvn dependency:tree \
+            -DoutputType=json \
+            -DoutputFile=mvn-tree.json \
+            -Dscope=runtime \
+            -q --batch-mode --fail-at-end -Dmaven.wagon.http.retryHandler.count=3
+          echo "trees: $(find components core dsl -name mvn-tree.json | wc -l)"
+
+      - name: Collect mvn-tree.json files
+        working-directory: camel
+        run: |
+          mkdir -p "$OUT"
+          rsync -avm \
+            --include='*/' --include='mvn-tree.json' --exclude='*' \
+            components core dsl \
+            "$OUT/"
+
+      - name: Index the collected modules
+        # A static host answers no directory listing, so modules.json lists the module
+        # directories that carry an mvn-tree.json, per group.
+        working-directory: out/${{ matrix.ref }}
+        run: |
+          find core components dsl -name mvn-tree.json -printf '%h\n' 2>/dev/null \
+            | jq -Rn '[inputs | split("/")]
+                | map(select(length > 1))
+                | group_by(.[0])
+                | map({key: .[0][0], value: map(.[1:] | join("/")) | sort})
+                | from_entries' > modules.json
+          jq -r 'to_entries | map("\(.key): \(.value | length)") | join(", ")' modules.json
+
+      - name: Install grype
+        uses: anchore/scan-action/download-grype@v7
+        id: grype
+
+      - name: Align camel-sbom with ${{ matrix.ref }}
+        # camel-sbom/camel-sbom.json is committed to apache/camel and keeps the
+        # development version it was generated with, so a release tag ships an SBOM
+        # that still calls itself x.y.0-SNAPSHOT. Rewrite that stale version to the
+        # ref's own project.version before grype reads it, otherwise every finding
+        # against a Camel artifact is reported and matched at the wrong version.
+        working-directory: camel
+        run: |
+          sbom=camel-sbom/camel-sbom.json
+          if [ ! -s "$sbom" ]; then
+            echo "::error::$sbom is missing in ${{ matrix.ref }}"
+            exit 1
+          fi
+          stale=$(jq -r '[.metadata.component.version?]
+            + [.. | objects | select(.group? == "org.apache.camel") | .version?]
+            | map(select(type == "string" and endswith("-SNAPSHOT")))
+            | unique | .[0] // empty' "$sbom")
+          if [ -z "$stale" ] || [ "$stale" = "$CAMEL_VERSION" ]; then
+            echo "sbom already reports $CAMEL_VERSION"
+            exit 0
+          fi
+          echo "::warning::sbom of ${{ matrix.ref }} reports $stale, rewriting to $CAMEL_VERSION"
+          # Only Camel's own artifacts are built from source, so the stale version
+          # string is theirs alone and can be replaced wherever it appears: component
+          # versions, purls, bom-refs and the dependency graph that points at them.
+          jq --arg stale "$stale" --arg version "$CAMEL_VERSION" '
+            ($stale | gsub("[.]"; "\\.")) as $pattern
+            | walk(if type == "string" then gsub($pattern; $version) else . end)' \
+            "$sbom" > /tmp/camel-sbom.json
+          mv /tmp/camel-sbom.json "$sbom"
+
+      - name: Scan SBOMs
+        working-directory: camel
+        run: |
+          ${{ steps.grype.outputs.cmd }} sbom:./camel-sbom/camel-sbom.json \
+            --output=json --file /tmp/vulnerabilities.camel.json
+          jq -s '{matches: ([.[].matches // [] | .[]]
+              | unique_by([.vulnerability.id, .artifact.name, .artifact.version]))}' \
+            /tmp/vulnerabilities.camel.json \
+            > vulnerabilities.json
+          echo "merged findings: $(jq '.matches | length' vulnerabilities.json)"
+          {
+            echo "SCANNED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "GRYPE_VERSION=$(${{ steps.grype.outputs.cmd }} version -o json | jq -r '.version')"
+            echo "CAMEL_COMMIT=$(git rev-parse HEAD)"
+          } >> "$GITHUB_ENV"
+
+      - name: Reshape report
+        # One flat row per finding. A GHSA advisory carries its related CVE id; EPSS and
+        # CISA KEV (knownExploited) come from the advisory or else its related CVE.
+        working-directory: camel
+        run: |
+          jq -c '[.matches[] | {
+            name: .artifact.name,
+            installed: .artifact.version,
+            fixed_in: (if .vulnerability.fix.state == "fixed" then (.vulnerability.fix.versions | join(", ")) else "(" + .vulnerability.fix.state + ")" end),
+            type: .artifact.type,
+            groupId: .artifact.metadata.pomGroupID,
+            artifactId: .artifact.metadata.pomArtifactID,
+            vulnerability: .vulnerability.id,
+            severity: .vulnerability.severity,
+            dataSource: .vulnerability.dataSource,
+            description: .vulnerability.description,
+            epss: (if .vulnerability.epss and (.vulnerability.epss | length) > 0 then .vulnerability.epss[0].epss
+                   else ([.relatedVulnerabilities[]?.epss[]?.epss] | first) end),
+            risk: .vulnerability.risk,
+            cve: (if (.vulnerability.id | startswith("CVE-")) then null
+                  else ([.relatedVulnerabilities[]?.id | select(startswith("CVE-"))] | first) end),
+            kev: ([.vulnerability.knownExploited[]?, .relatedVulnerabilities[]?.knownExploited[]?]
+                  | first | if . then {dateAdded: .dateAdded} else null end)
+            }]' vulnerabilities.json > vulnerabilities.reshaped.json
+          mv vulnerabilities.reshaped.json vulnerabilities.json
+
+      - name: Write the report and its stamp
+        run: |
+          mv camel/vulnerabilities.json "$OUT/vulnerabilities.json"
+          jq -n \
+            --arg ref '${{ matrix.ref }}' \
+            --arg camelVersion "$CAMEL_VERSION" \
+            --arg scannedAt "$SCANNED_AT" \
+            --arg camelCommit "$CAMEL_COMMIT" \
+            --arg grypeVersion "$GRYPE_VERSION" \
+            --arg runUrl '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}' \
+            --argjson findings "$(jq 'length' "$OUT/vulnerabilities.json")" \
+            '{ref: $ref, camelVersion: $camelVersion, scannedAt: $scannedAt, camelCommit: $camelCommit, grypeVersion: $grypeVersion, findings: $findings, runUrl: $runUrl}' \
+            > "$OUT/scan.json"
+          cat "$OUT/scan.json"
+
+      - name: Upload scan result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scan-${{ matrix.ref }}
+          path: out/${{ matrix.ref }}
+          retention-days: 1
+          if-no-files-found: warn
+
+  publish:
+    needs: [versions, scan]
+    if: always() && needs.versions.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Rebasing onto whatever was pushed while the scan ran needs real
+          # history, which the default shallow checkout does not have.
+          fetch-depth: 0
+
+      - name: Download versions.json
+        uses: actions/download-artifact@v6
+        with:
+          name: versions
+          path: ${{ runner.temp }}/versions
+
+      - name: Download scan results
+        continue-on-error: true
+        uses: actions/download-artifact@v6
+        with:
+          pattern: scan-*
+          path: ${{ runner.temp }}/scans
+
+      - name: Move results into place
+        # A ref without a complete result keeps its committed data; a ref no longer
+        # scanned is removed.
+        run: |
+          refs=$(echo '${{ needs.versions.outputs.refs }}' | jq -r '.[]')
+          adopted=0
+          kept=0
+          for ref in $refs; do
+            src="$RUNNER_TEMP/scans/scan-$ref"
+            if [ ! -s "$src/scan.json" ] || [ ! -s "$src/vulnerabilities.json" ]; then
+              echo "::warning::no complete result for $ref, keeping committed data"
+              kept=$((kept + 1))
+              continue
+            fi
+            if ! jq -e '.ref and .scannedAt' "$src/scan.json" > /dev/null 2>&1; then
+              echo "::warning::unusable scan.json for $ref, keeping committed data"
+              kept=$((kept + 1))
+              continue
+            fi
+            rm -rf "$ref"
+            mkdir -p "$ref"
+            cp -R "$src/." "$ref/"
+            adopted=$((adopted + 1))
+          done
+          for dir in camel-*/; do
+            [ -d "$dir" ] || continue
+            dir=${dir%/}
+            if ! printf '%s\n' $refs | grep -qx "$dir"; then
+              echo "removing $dir, no longer scanned"
+              rm -rf "$dir"
+            fi
+          done
+          echo "refreshed: $adopted, kept as-is: $kept"
+          if [ "$adopted" -eq 0 ]; then
+            echo '::warning::no ref produced a scan in this run'
+          fi
+
+      - name: Write the scan.json index
+        run: |
+          stamps=""
+          for stamp in camel-*/scan.json; do
+            [ -f "$stamp" ] || continue
+            if jq -e '.ref and .scannedAt' "$stamp" > /dev/null 2>&1; then
+              stamps="$stamps $stamp"
+            else
+              echo "::warning::skipping unreadable stamp $stamp"
+            fi
+          done
+          if [ -z "$stamps" ]; then
+            echo '::warning::no scan.json stamps found, index left untouched'
+            exit 0
+          fi
+          jq -s '{scannedAt: ([.[].scannedAt] | max), refs: sort_by(.ref)}' $stamps \
+            > /tmp/scan.json
+          jq -e '(.refs | length) > 0' /tmp/scan.json > /dev/null
+          mv /tmp/scan.json scan.json
+          cat scan.json
+
+      - name: Write versions.json
+        # scan.json carries the project.version each ref actually built, which is the
+        # only source for a branch. Fold it in, so versions.json maps every ref to its
+        # Camel version; a ref that failed to scan keeps the version last committed.
+        run: |
+          git show HEAD:versions.json > /tmp/committed.json 2>/dev/null \
+            || echo '{"tags": [], "branches": []}' > /tmp/committed.json
+          stamps=$(ls camel-*/scan.json 2>/dev/null || true)
+          jq -s '[.[0] | (.tags // []) + (.branches // []) | .[]
+                       | select(type == "object" and .ref and .camelVersion)]
+                 + [.[1:][] | select(.ref and .camelVersion)]
+                 | map({key: .ref, value: .camelVersion}) | from_entries' \
+            /tmp/committed.json $stamps > /tmp/scanned.json
+          jq --slurpfile scanned /tmp/scanned.json '
+            ($scanned[0] // {}) as $byRef
+            | def matched: map(if $byRef[.ref] then .camelVersion = $byRef[.ref] else . end);
+              .tags |= matched | .branches |= matched' "$RUNNER_TEMP/versions/versions.json" \
+            > /tmp/versions.json
+          jq -e '(.tags | length) > 0' /tmp/versions.json > /dev/null
+          mv /tmp/versions.json versions.json
+          cat versions.json
+
+      - name: Commit
+        # The scan job runs for hours, so the branch has usually moved on by the
+        # time this step is reached and a plain push is rejected as non
+        # fast-forward. Rebase onto the current remote tip and retry; the data is
+        # generated by this run, so a path both sides touched resolves to the
+        # freshly scanned copy being replayed.
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No changes'
+            exit 0
+          fi
+          git commit -m 'Refresh scan data'
+
+          branch='${{ github.ref_name }}'
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:$branch"; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "::warning::push rejected, rebasing onto origin/$branch (attempt $attempt)"
+            git fetch origin "$branch"
+            if ! git rebase --strategy-option=theirs "origin/$branch"; then
+              git rebase --abort || true
+              echo "::error::could not rebase onto origin/$branch"
+              exit 1
+            fi
+            sleep $((attempt * 5))
+          done
+          echo '::error::giving up after 5 push attempts'
+          exit 1
