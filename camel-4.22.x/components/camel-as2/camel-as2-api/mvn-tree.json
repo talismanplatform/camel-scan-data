@@ -86,7 +86,7 @@
     {
       "groupId": "org.apache.httpcomponents.client5",
       "artifactId": "httpclient5",
-      "version": "5.6.3",
+      "version": "5.6.5",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -95,7 +95,7 @@
         {
           "groupId": "org.apache.httpcomponents.core5",
           "artifactId": "httpcore5",
-          "version": "5.4.3",
+          "version": "5.4.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -104,7 +104,7 @@
         {
           "groupId": "org.apache.httpcomponents.core5",
           "artifactId": "httpcore5-h2",
-          "version": "5.4.3",
+          "version": "5.4.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",

@@ -97,7 +97,7 @@
     {
       "groupId": "org.springframework.cloud",
       "artifactId": "spring-cloud-config-client",
-      "version": "5.0.7",
+      "version": "5.0.8",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -106,7 +106,7 @@
         {
           "groupId": "org.springframework.boot",
           "artifactId": "spring-boot-autoconfigure",
-          "version": "4.0.10",
+          "version": "4.0.11",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -115,7 +115,7 @@
             {
               "groupId": "org.springframework.boot",
               "artifactId": "spring-boot",
-              "version": "4.0.10",
+              "version": "4.0.11",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -124,7 +124,7 @@
                 {
                   "groupId": "org.springframework",
                   "artifactId": "spring-context",
-                  "version": "7.0.11",
+                  "version": "7.0.12",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -137,7 +137,7 @@
         {
           "groupId": "org.springframework.cloud",
           "artifactId": "spring-cloud-starter",
-          "version": "5.0.5",
+          "version": "5.0.6",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -146,7 +146,7 @@
             {
               "groupId": "org.springframework.boot",
               "artifactId": "spring-boot-starter",
-              "version": "4.0.10",
+              "version": "4.0.11",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -155,7 +155,7 @@
                 {
                   "groupId": "org.springframework.boot",
                   "artifactId": "spring-boot-starter-logging",
-                  "version": "4.0.10",
+                  "version": "4.0.11",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -184,7 +184,7 @@
                     {
                       "groupId": "org.apache.logging.log4j",
                       "artifactId": "log4j-to-slf4j",
-                      "version": "2.25.5",
+                      "version": "2.25.6",
                       "type": "jar",
                       "scope": "compile",
                       "classifier": "",
@@ -215,7 +215,7 @@
             {
               "groupId": "org.springframework.cloud",
               "artifactId": "spring-cloud-context",
-              "version": "5.0.5",
+              "version": "5.0.6",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -224,7 +224,7 @@
                 {
                   "groupId": "org.springframework.security",
                   "artifactId": "spring-security-crypto",
-                  "version": "7.0.9",
+                  "version": "7.0.10",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -235,7 +235,7 @@
             {
               "groupId": "org.springframework.cloud",
               "artifactId": "spring-cloud-commons",
-              "version": "5.0.5",
+              "version": "5.0.6",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -255,7 +255,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-web",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -264,7 +264,7 @@
             {
               "groupId": "org.springframework",
               "artifactId": "spring-beans",
-              "version": "7.0.11",
+              "version": "7.0.12",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -273,7 +273,7 @@
             {
               "groupId": "org.springframework",
               "artifactId": "spring-core",
-              "version": "7.0.11",
+              "version": "7.0.12",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -293,7 +293,7 @@
             {
               "groupId": "io.micrometer",
               "artifactId": "micrometer-observation",
-              "version": "1.17.3",
+              "version": "1.17.4",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -302,7 +302,7 @@
                 {
                   "groupId": "io.micrometer",
                   "artifactId": "micrometer-commons",
-                  "version": "1.17.3",
+                  "version": "1.17.4",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -324,7 +324,7 @@
         {
           "groupId": "tools.jackson.core",
           "artifactId": "jackson-databind",
-          "version": "3.1.8",
+          "version": "3.1.9",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -333,7 +333,7 @@
             {
               "groupId": "tools.jackson.core",
               "artifactId": "jackson-core",
-              "version": "3.1.8",
+              "version": "3.1.9",
               "type": "jar",
               "scope": "compile",
               "classifier": "",

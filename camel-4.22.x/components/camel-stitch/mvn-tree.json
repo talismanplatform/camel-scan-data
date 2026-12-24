@@ -126,7 +126,7 @@
     {
       "groupId": "io.projectreactor.netty",
       "artifactId": "reactor-netty",
-      "version": "1.3.9",
+      "version": "1.3.10",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -135,7 +135,7 @@
         {
           "groupId": "io.projectreactor.netty",
           "artifactId": "reactor-netty-core",
-          "version": "1.3.9",
+          "version": "1.3.10",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -144,7 +144,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-handler",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -153,7 +153,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-common",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -162,7 +162,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-resolver",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -171,7 +171,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-buffer",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -180,7 +180,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-transport",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -189,7 +189,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-transport-native-unix-common",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -198,7 +198,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-base",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -209,7 +209,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-handler-proxy",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -218,7 +218,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-socks",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -229,7 +229,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-resolver-dns",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -238,7 +238,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-dns",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -249,7 +249,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-resolver-dns-native-macos",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "runtime",
               "classifier": "osx-x86_64",
@@ -258,7 +258,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-resolver-dns-classes-macos",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "",
@@ -269,7 +269,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-transport-native-epoll",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "runtime",
               "classifier": "linux-x86_64",
@@ -278,7 +278,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-transport-classes-epoll",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "",
@@ -289,7 +289,7 @@
             {
               "groupId": "io.projectreactor",
               "artifactId": "reactor-core",
-              "version": "3.8.9",
+              "version": "3.8.10",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -320,7 +320,7 @@
         {
           "groupId": "io.projectreactor.netty",
           "artifactId": "reactor-netty-http",
-          "version": "1.3.9",
+          "version": "1.3.10",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -329,7 +329,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-codec-http",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -338,7 +338,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-compression",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -349,7 +349,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-codec-http2",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -358,7 +358,7 @@
             {
               "groupId": "io.netty",
               "artifactId": "netty-codec-http3",
-              "version": "4.2.21.Final",
+              "version": "4.2.22.Final",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -367,7 +367,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-classes-quic",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -376,7 +376,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-native-quic",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "linux-x86_64",
@@ -385,7 +385,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-native-quic",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "linux-aarch_64",
@@ -394,7 +394,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-native-quic",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "osx-x86_64",
@@ -403,7 +403,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-native-quic",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "osx-aarch_64",
@@ -412,7 +412,7 @@
                 {
                   "groupId": "io.netty",
                   "artifactId": "netty-codec-native-quic",
-                  "version": "4.2.21.Final",
+                  "version": "4.2.22.Final",
                   "type": "jar",
                   "scope": "runtime",
                   "classifier": "windows-x86_64",

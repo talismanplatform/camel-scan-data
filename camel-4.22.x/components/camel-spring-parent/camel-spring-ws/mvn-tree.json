@@ -175,7 +175,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-core",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -195,7 +195,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-aop",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -204,7 +204,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-context",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -213,7 +213,7 @@
             {
               "groupId": "io.micrometer",
               "artifactId": "micrometer-observation",
-              "version": "1.17.3",
+              "version": "1.17.4",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -222,7 +222,7 @@
                 {
                   "groupId": "io.micrometer",
                   "artifactId": "micrometer-commons",
-                  "version": "1.17.3",
+                  "version": "1.17.4",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -235,7 +235,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-beans",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -244,7 +244,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-expression",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -253,7 +253,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-tx",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -342,7 +342,7 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-webmvc",
-      "version": "7.0.11",
+      "version": "7.0.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -351,7 +351,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-web",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -362,7 +362,7 @@
     {
       "groupId": "org.springframework.ws",
       "artifactId": "spring-ws-core",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -371,7 +371,7 @@
         {
           "groupId": "org.springframework.ws",
           "artifactId": "spring-xml",
-          "version": "5.0.4",
+          "version": "5.0.5",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -389,7 +389,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-oxm",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -440,7 +440,7 @@
     {
       "groupId": "org.springframework.ws",
       "artifactId": "spring-ws-support",
-      "version": "5.0.4",
+      "version": "5.0.5",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -449,7 +449,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-jms",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -458,7 +458,7 @@
             {
               "groupId": "org.springframework",
               "artifactId": "spring-messaging",
-              "version": "7.0.11",
+              "version": "7.0.12",
               "type": "jar",
               "scope": "compile",
               "classifier": "",

@@ -97,7 +97,7 @@
     {
       "groupId": "org.springframework.ai",
       "artifactId": "spring-ai-model",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -106,7 +106,7 @@
         {
           "groupId": "org.springframework.ai",
           "artifactId": "spring-ai-commons",
-          "version": "2.0.3",
+          "version": "2.0.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -115,7 +115,7 @@
             {
               "groupId": "org.springframework",
               "artifactId": "spring-context",
-              "version": "7.0.11",
+              "version": "7.0.12",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -124,7 +124,7 @@
                 {
                   "groupId": "org.springframework",
                   "artifactId": "spring-aop",
-                  "version": "7.0.11",
+                  "version": "7.0.12",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -133,7 +133,7 @@
                 {
                   "groupId": "org.springframework",
                   "artifactId": "spring-expression",
-                  "version": "7.0.11",
+                  "version": "7.0.12",
                   "type": "jar",
                   "scope": "compile",
                   "classifier": "",
@@ -144,7 +144,7 @@
             {
               "groupId": "io.micrometer",
               "artifactId": "micrometer-core",
-              "version": "1.17.3",
+              "version": "1.17.4",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -184,7 +184,7 @@
         {
           "groupId": "org.springframework.ai",
           "artifactId": "spring-ai-template-st",
-          "version": "2.0.3",
+          "version": "2.0.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -215,7 +215,7 @@
         {
           "groupId": "io.micrometer",
           "artifactId": "micrometer-observation",
-          "version": "1.17.3",
+          "version": "1.17.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -233,7 +233,7 @@
             {
               "groupId": "io.micrometer",
               "artifactId": "micrometer-commons",
-              "version": "1.17.3",
+              "version": "1.17.4",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -244,7 +244,7 @@
         {
           "groupId": "org.springframework",
           "artifactId": "spring-messaging",
-          "version": "7.0.11",
+          "version": "7.0.12",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -253,7 +253,7 @@
             {
               "groupId": "org.springframework",
               "artifactId": "spring-beans",
-              "version": "7.0.11",
+              "version": "7.0.12",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -262,7 +262,7 @@
             {
               "groupId": "org.springframework",
               "artifactId": "spring-core",
-              "version": "7.0.11",
+              "version": "7.0.12",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -284,7 +284,7 @@
         {
           "groupId": "io.projectreactor",
           "artifactId": "reactor-core",
-          "version": "3.8.9",
+          "version": "3.8.10",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -351,7 +351,7 @@
         {
           "groupId": "tools.jackson.core",
           "artifactId": "jackson-databind",
-          "version": "3.1.8",
+          "version": "3.1.9",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -391,7 +391,7 @@
     {
       "groupId": "org.springframework.ai",
       "artifactId": "spring-ai-vector-store",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "type": "jar",
       "scope": "compile",
       "classifier": "",

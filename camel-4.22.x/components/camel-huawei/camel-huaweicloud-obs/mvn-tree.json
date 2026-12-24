@@ -222,7 +222,7 @@
         {
           "groupId": "org.apache.logging.log4j",
           "artifactId": "log4j-api",
-          "version": "2.25.4",
+          "version": "2.25.6",
           "type": "jar",
           "scope": "compile",
           "classifier": "",

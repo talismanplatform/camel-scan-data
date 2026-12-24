@@ -749,7 +749,7 @@
         {
           "groupId": "io.netty",
           "artifactId": "netty-buffer",
-          "version": "4.2.21.Final",
+          "version": "4.2.22.Final",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -758,7 +758,7 @@
         {
           "groupId": "io.netty",
           "artifactId": "netty-common",
-          "version": "4.2.21.Final",
+          "version": "4.2.22.Final",
           "type": "jar",
           "scope": "compile",
           "classifier": "",

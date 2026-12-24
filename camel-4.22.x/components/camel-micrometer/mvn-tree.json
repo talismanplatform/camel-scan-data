@@ -97,7 +97,7 @@
     {
       "groupId": "io.micrometer",
       "artifactId": "micrometer-core",
-      "version": "1.17.3",
+      "version": "1.17.4",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -115,7 +115,7 @@
         {
           "groupId": "io.micrometer",
           "artifactId": "micrometer-commons",
-          "version": "1.17.3",
+          "version": "1.17.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -124,7 +124,7 @@
         {
           "groupId": "io.micrometer",
           "artifactId": "micrometer-observation",
-          "version": "1.17.3",
+          "version": "1.17.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -144,7 +144,7 @@
     {
       "groupId": "io.micrometer",
       "artifactId": "micrometer-registry-jmx",
-      "version": "1.17.3",
+      "version": "1.17.4",
       "type": "jar",
       "scope": "compile",
       "classifier": "",

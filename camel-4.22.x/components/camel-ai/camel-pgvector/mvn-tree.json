@@ -144,7 +144,7 @@
     {
       "groupId": "org.postgresql",
       "artifactId": "postgresql",
-      "version": "42.7.13",
+      "version": "42.7.15",
       "type": "jar",
       "scope": "compile",
       "classifier": "",

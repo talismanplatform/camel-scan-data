@@ -148,7 +148,7 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-core",
-      "version": "7.0.11",
+      "version": "7.0.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -168,7 +168,7 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-aop",
-      "version": "7.0.11",
+      "version": "7.0.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -177,7 +177,7 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-context",
-      "version": "7.0.11",
+      "version": "7.0.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -186,7 +186,7 @@
         {
           "groupId": "io.micrometer",
           "artifactId": "micrometer-observation",
-          "version": "1.17.3",
+          "version": "1.17.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -195,7 +195,7 @@
             {
               "groupId": "io.micrometer",
               "artifactId": "micrometer-commons",
-              "version": "1.17.3",
+              "version": "1.17.4",
               "type": "jar",
               "scope": "compile",
               "classifier": "",
@@ -208,7 +208,7 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-beans",
-      "version": "7.0.11",
+      "version": "7.0.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -217,7 +217,7 @@
     {
       "groupId": "org.springframework",
       "artifactId": "spring-expression",
-      "version": "7.0.11",
+      "version": "7.0.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -226,7 +226,7 @@
     {
       "groupId": "org.springframework.security",
       "artifactId": "spring-security-core",
-      "version": "7.1.3",
+      "version": "7.1.4",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
@@ -235,7 +235,7 @@
         {
           "groupId": "org.springframework.security",
           "artifactId": "spring-security-crypto",
-          "version": "7.1.3",
+          "version": "7.1.4",
           "type": "jar",
           "scope": "compile",
           "classifier": "",
@@ -246,7 +246,7 @@
     {
       "groupId": "org.springframework.security",
       "artifactId": "spring-security-config",
-      "version": "7.1.3",
+      "version": "7.1.4",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
