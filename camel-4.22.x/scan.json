@@ -1,9 +1,9 @@
 {
   "ref": "camel-4.22.x",
   "camelVersion": "4.22.4-SNAPSHOT",
-  "scannedAt": "2026-12-29T03:18:41Z",
+  "scannedAt": "2026-12-30T03:15:16Z",
   "camelCommit": "e3d8f9da7a5556feec0d9fcbe1b0b8fdc5692bb7",
   "grypeVersion": "0.110.0",
-  "findings": 346,
-  "runUrl": "https://github.com/talismanplatform/camel-scan-data/actions/runs/52439417237"
+  "findings": 347,
+  "runUrl": "https://github.com/talismanplatform/camel-scan-data/actions/runs/52668876363"
 }
