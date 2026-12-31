@@ -529,15 +529,6 @@
                   "scope": "runtime",
                   "classifier": "",
                   "optional": "false"
-                },
-                {
-                  "groupId": "org.xerial.snappy",
-                  "artifactId": "snappy-java",
-                  "version": "1.1.10.5",
-                  "type": "jar",
-                  "scope": "runtime",
-                  "classifier": "",
-                  "optional": "false"
                 }
                 ]
             },
@@ -1178,6 +1169,15 @@
       "groupId": "at.yawk.lz4",
       "artifactId": "lz4-java",
       "version": "1.11.1",
+      "type": "jar",
+      "scope": "compile",
+      "classifier": "",
+      "optional": "false"
+    },
+    {
+      "groupId": "org.xerial.snappy",
+      "artifactId": "snappy-java",
+      "version": "1.1.10.12",
       "type": "jar",
       "scope": "compile",
       "classifier": "",
